@@ -1,0 +1,18 @@
+base_url = "https://yourblog.pages.dev"
+title = "My Blog"
+description = "Thoughts on tech, design, and life."
+default_language = "en"
+compile_sass = true
+generate_feeds = false
+minify_html = false
+
+[markdown]
+highlight_code = true
+highlight_theme = "base16-ocean-dark"
+
+[extra]
+author = "Your Name"
+tagline = "bits, pixels & thoughts"
+
+[taxonomies]
+tags = [{name = "tags", feed = false}]

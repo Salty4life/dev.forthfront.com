@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="tag-page">
+  <header class="page-header">
+    <div class="page-header-badge">✦</div>
+    <h1 class="page-title">#{{ term.name }}</h1>
+    <p class="page-description">{{ pages | length }} post{{ pages | length | pluralize }}</p>
+  </header>
+
+  <div class="post-list">
+    {% for post in pages %}
+    <article class="post-card">
+      <div class="post-card-meta">
+        <time class="post-date">{{ post.date | date(format="%Y·%m·%d") }}</time>
+        {% if post.taxonomies.tags %}
+        <div class="post-tags-inline">
+          {% for tag in post.taxonomies.tags %}
+          <a href="{{ get_taxonomy_url(kind='tags', name=tag) }}" class="tag-chip {% if tag == term.name %}active{% endif %}">{{ tag }}</a>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+      <h3 class="post-card-title">
+        <a href="{{ post.permalink }}">{{ post.title }}</a>
+      </h3>
+      {% if post.description %}
+      <p class="post-card-excerpt">{{ post.description }}</p>
+      {% endif %}
+      <a href="{{ post.permalink }}" class="read-more">read more →</a>
+    </article>
+    {% endfor %}
+  </div>
+
+  <div class="tag-page-footer">
+    <a href="{{ get_url(path='/tags') }}" class="back-link">← all tags</a>
+  </div>
+</section>
+{% endblock %}

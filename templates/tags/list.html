@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="tags-page">
+  <header class="page-header">
+    <div class="page-header-badge">✦</div>
+    <h1 class="page-title">tags</h1>
+    <p class="page-description">Browse posts by topic.</p>
+  </header>
+
+  <div class="tag-cloud">
+    {% for tag, pages in terms %}
+    <a href="{{ tag.permalink }}" class="tag-cloud-item">
+      <span class="tag-name">{{ tag.name }}</span>
+      <span class="tag-count">{{ pages | length }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
